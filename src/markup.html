@@ -86,7 +86,29 @@
     </div>
     </sc-if>
     <div style="flex:none;height:58px;padding:0 32px;border-top:1px solid oklch(0.26 0.01 70)">
-      <div style="position:relative;height:100%">
+      <div sc-camel-on-mouse-move="{{ tlMove }}" sc-camel-on-mouse-leave="{{ tlLeave }}" style="position:relative;height:100%">
+        <sc-if value="{{ hasTl }}" hint-placeholder-val="{{ false }}">
+        <div data-tl-pop="" style="position:absolute;left:{{ tlPopL }}%;bottom:36px;transform:translateX(-{{ tlPopShift }}%);z-index:8;width:320px;max-width:100%;padding-bottom:4px">
+          <div style="max-height:min(380px,60vh);overflow:auto;padding:6px;background:oklch(0.2 0.01 70);border:1px solid oklch(0.4 0.015 75);border-radius:8px;box-shadow:0 12px 40px oklch(0.08 0 0 / 0.6)">
+            <sc-for list="{{ tlPop }}" as="i" hint-placeholder-count="0">
+              <div sc-camel-on-click="{{ i.onClick }}" style="display:flex;align-items:center;gap:10px;padding:6px;border-radius:5px;cursor:pointer" style-hover="background:oklch(0.27 0.014 70)">
+                <sc-if value="{{ i.isVid }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex:none;width:72px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:4px;background-color:oklch(0.12 0.005 70);background-image:{{ i.bg }};background-size:cover;background-position:center">
+                    <button sc-camel-on-click="{{ i.onPlay }}" aria-label="Play" style="width:24px;height:24px;border-radius:50%;border:0;padding:0;background:oklch(0.2 0.01 70 / 0.82);color:oklch(0.98 0.005 80);font-size:10px;line-height:1;cursor:pointer">▶</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ i.isPst }}" hint-placeholder-val="{{ true }}">
+                  <span style="flex:none;width:8px;height:8px;border-radius:2px;background:{{ i.color }}"></span>
+                </sc-if>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:13.5px;font-weight:500;line-height:1.2">{{ i.title }}</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:oklch(0.68 0.015 75)">{{ i.meta }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
         <div style="position:absolute;left:0;right:0;top:32px;height:1px;background:oklch(0.34 0.012 70)"></div>
         <sc-for list="{{ tlYears }}" as="y" hint-placeholder-count="6">
           <div style="position:absolute;left:{{ y.left }}%;top:28px;width:1px;height:9px;background:oklch(0.42 0.012 70)"></div>
@@ -94,7 +116,7 @@
         </sc-for>
         <div style="position:absolute;left:{{ tlBandL }}%;width:{{ tlBandW }}%;top:25px;height:15px;border-radius:3px;background:{{ tlBandBg }};border:1px solid {{ tlColor }};opacity:{{ tlBandOp }};transition:left .5s cubic-bezier(.3,.7,.2,1), width .5s cubic-bezier(.3,.7,.2,1), opacity .3s, border-color .3s"></div>
         <sc-for list="{{ tlTicks }}" as="t" hint-placeholder-count="20">
-          <div sc-camel-on-click="{{ t.onClick }}" title="{{ t.title }}" style="position:absolute;left:{{ t.left }}%;top:24px;width:7px;height:17px;margin-left:-3px;display:flex;justify-content:center;cursor:pointer">
+          <div sc-camel-on-click="{{ t.onClick }}" style="position:absolute;left:{{ t.left }}%;top:{{ t.top }}px;width:7px;height:{{ t.h }}px;margin-left:-3px;display:flex;justify-content:center;cursor:pointer">
             <div style="width:1.5px;height:100%;background:{{ t.color }};opacity:{{ t.op }};transition:opacity .3s"></div>
           </div>
         </sc-for>

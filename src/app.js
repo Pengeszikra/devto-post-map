@@ -9,8 +9,20 @@ const BG = 'oklch(0.165 0.008 70)';
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const tOf = s => { const m = /^(\w{3})(?: (\d+),)? (\d{4})$/.exec(s); if (!m) return null; const mi = MONTHS.indexOf(m[1]); return +m[3] + (mi + (m[2] ? (+m[2] - 1) / 31 : 0.5)) / 12; };
-const T0 = 2020 + 6.5 / 12, T1 = Math.max(...[...POSTS, ...VIDEOS].map(p => tOf(p.date))) + 0.5 / 12;
-const pctOf = t => Math.max(0, Math.min(100, (t - T0) / (T1 - T0) * 100));
+// Timeline scale: not linear. Each month gets a base width plus room for every post and video in it.
+const monthOf = t => Math.floor(t * 12 + 1e-6);
+const M0 = 2020 * 12 + 6;
+const TL_MONTHS = (() => {
+  const items = [...POSTS, ...VIDEOS].map(p => monthOf(tOf(p.date))), last = Math.max(...items), list = [];
+  for (let m = M0; m <= last; m++) list.push({ m, w: 2.5 + 2 * items.filter(x => x === m).length });
+  const sum = list.reduce((a, x) => a + x.w, 0); let at = 0;
+  list.forEach(x => { x.x = at; x.w = x.w / sum * 100; at += x.w; });
+  return list;
+})();
+const pctOf = t => {
+  const b = TL_MONTHS[monthOf(t) - M0];
+  return b ? b.x + b.w * Math.max(0, t * 12 - b.m) : t * 12 < M0 ? 0 : 100;
+};
 const illuSrc = (id, color) => ILLU[id] ? 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" fill="none" stroke="' + color + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ILLU[id] + '</svg>') : '';
 const POST_BY = Object.fromEntries(POSTS.map(p => [p.id, p]));
 const HUB_BY = Object.fromEntries(HUBS.map(h => [h.id, h]));
@@ -144,13 +156,25 @@ const videosOf = id => VIDEOS.filter(v => v.posts.some(p => p.a === id));
 const videoUrl = v => v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
 const thumb = v => `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`;
 const dur = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const TL_ITEMS = [...POSTS, ...VIDEOS].map(p => ({ id: p.id, t: tOf(p.date), x: pctOf(tOf(p.date)) })).sort((a, b) => b.t - a.t);
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const YT = 'https://www.youtube-nocookie.com';
 
 class Component extends DCLogic {
-  state = { sel: 'va', mw: 1200, mh: 800, zoom: null, panel: true, zen: false, toast: '', layer: 'posts', play: null };
+  state = { sel: 'va', mw: 1200, mh: 800, zoom: null, panel: true, zen: false, toast: '', layer: 'posts', play: null, tl: null };
   flash = msg => { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: '' }), 1800); };
   mapRef = React.createRef();
+
+  // Timeline hover: everything published within a few pixels of the pointer, posts and videos alike.
+  tlMove = ev => {
+    if (ev.target.closest('[data-tl-pop]')) return;
+    const r = ev.currentTarget.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * 100, near = 7 / r.width * 100;
+    const ids = TL_ITEMS.filter(i => Math.abs(i.x - x) <= near).map(i => i.id), key = ids.join();
+    if (key !== (this.state.tl ? this.state.tl.key : '')) this.setState({ tl: ids.length ? { key, ids, x } : null });
+  };
+  tlLeave = () => this.state.tl && this.setState({ tl: null });
+  // a video opens on its own layer, a post stays on the current one
+  open = id => ev => { ev && ev.stopPropagation(); this.setState(VIDEO_BY[id] ? { sel: id, layer: 'videos' } : { sel: id }); };
 
   // Player: the queue is the video's thread, newest first, and goes round.
   play = id => e => { e && e.stopPropagation(); this.setState({ play: id }); };
@@ -378,12 +402,16 @@ class Component extends DCLogic {
         if (isPostSel) links.forEach(l => { if (l.a === sel) rel.add(l.b); if (l.b === sel) rel.add(l.a); });
         if (isCodeSel) CODE_BY[sel].posts.forEach(id => rel.add(id));
         if (isVideoSel) VIDEO_BY[sel].posts.forEach(p => rel.add(p.a));
-        const tlTicks = (vidLayer ? VIDEOS : POSTS).map(p => {
+        const tlTicks = [...POSTS, ...VIDEOS].map(p => {
+          const vid = !!VIDEO_BY[p.id];
           const on = sel === p.id || (isHubSel && p.hub === sel);
-          const near = rel.has(p.id) || (vidLayer && !!p.posts && p.posts.some(x => x.a === sel));
-          return { left: pctOf(tOf(p.date)), color: on || near ? col(HUB_BY[p.hub] ? HUB_BY[p.hub].h : 80) : 'oklch(0.6 0.015 75)', op: !sel ? 0.55 : on ? 1 : near ? 0.75 : 0.22, title: `${p.date} · ${p.title}`, onClick: this.pick(p.id) };
+          const near = rel.has(p.id) || (vid && p.posts.some(x => x.a === sel));
+          return { left: pctOf(tOf(p.date)), color: on || near ? col(HUB_BY[p.hub] ? HUB_BY[p.hub].h : 80) : vid ? VIDEO_C : 'oklch(0.72 0.015 75)', top: vid ? 34 : 20, h: vid ? 8 : 12, op: !sel ? 0.55 : on ? 1 : near ? 0.75 : 0.22, onClick: this.open(p.id) };
         });
-        const tlYears = Array.from({ length: Math.floor(T1) - 2020 }, (_, i) => 2021 + i).map(y => ({ left: pctOf(y), label: String(y) }));
+        const tlYears = [
+          ...TL_MONTHS.filter(b => b.m % 12 === 0).map(b => ({ left: b.x, label: mw < 520 ? '’' + String(b.m / 12).slice(2) : String(b.m / 12) })),
+          ...TL_MONTHS.filter(b => b.w >= 6 && b.m % 12).map(b => ({ left: b.x, label: MONTHS[b.m % 12] })),
+        ];
         let o = { tlBandL: 0, tlBandW: 100, tlBandOp: 0, tlMarkL: 50, tlMarkOp: 0, tlLabelL: 50, tlLabelOp: 0, tlLabel: '', tlColor: INK, tlBandBg: 'transparent' };
         if (isPostSel || isVideoSel) {
           const p = POST_BY[sel] || VIDEO_BY[sel], x = pctOf(tOf(p.date)), c = colorOf(isVideoSel ? p.hub : sel);
@@ -395,13 +423,19 @@ class Component extends DCLogic {
           o = { tlBandL: a, tlBandW: Math.max(0.6, b - a), tlBandOp: 1, tlMarkL: (a + b) / 2, tlMarkOp: 0, tlLabelL: Math.max(8, Math.min(92, (a + b) / 2)), tlLabelOp: 1, tlLabel: `${fmt(ts[0])} – ${fmt(ts[ts.length - 1])} · ${ts.length} posts`, tlColor: col(h.h), tlBandBg: col(h.h, 0.16) };
         } else {
           const all = POSTS.map(p => tOf(p.date)), a = pctOf(Math.min(...all)), b = pctOf(Math.max(...all));
-          o = { ...o, tlBandL: a, tlBandW: b - a, tlBandOp: 0.5, tlMarkL: (a + b) / 2, tlLabelL: 50, tlLabelOp: 1, tlLabel: `Aug 2020 – ${LAST_DATE} · ${vidLayer ? VIDEOS.length + ' videos' : POSTS.length + ' posts'}`, tlColor: 'oklch(0.7 0.015 75)', tlBandBg: 'oklch(0.7 0.015 75 / 0.06)' };
+          o = { ...o, tlBandL: a, tlBandW: b - a, tlBandOp: 0.5, tlMarkL: (a + b) / 2, tlLabelL: 50, tlLabelOp: 1, tlLabel: `Aug 2020 – ${LAST_DATE} · ${POSTS.length} posts · ${VIDEOS.length} videos`, tlColor: 'oklch(0.7 0.015 75)', tlBandBg: 'oklch(0.7 0.015 75 / 0.06)' };
         }
         return { tlTicks, tlYears, ...o };
       })(),
       headLine: `DEV.TO/PENGESZIKRA :: POST MAP · Aug 2020 – ${LAST_DATE}`,
       layerPosts: () => this.setLayer('posts'), layerVideos: () => this.setLayer('videos'), layerVideosLabel: `videos ${VIDEOS.length}`,
       lpBg: vidLayer ? 'transparent' : 'oklch(0.3 0.014 70)', lvBg: vidLayer ? 'oklch(0.52 0.17 28)' : 'transparent',
+      tlMove: this.tlMove, tlLeave: this.tlLeave, hasTl: !!this.state.tl,
+      tlPopL: this.state.tl ? this.state.tl.x : 0, tlPopShift: this.state.tl ? this.state.tl.x : 0,
+      tlPop: !this.state.tl ? [] : this.state.tl.ids.map(id => {
+        const v = VIDEO_BY[id], p = v || POST_BY[id];
+        return { title: p.title, color: colorOf(v ? v.hub : id), isVid: !!v, isPst: !v, bg: v ? `url("${thumb(v)}")` : 'none', meta: v ? `${p.date} · video ${dur(v.sec)}` : `${p.date} · post${p.r != null ? ` · ♡ ${p.r}` : ''}`, onClick: this.open(id), onPlay: v ? this.play(id) : undefined };
+      }),
       ...this.playerVals(e), ...this.videoVals(sel, isVideoSel, isPostSel, isHubSel, vidLayer, lit),
       showPanel: this.state.panel && !this.state.zen, showHeader: !this.state.zen, toast: this.state.toast,
       mapRef: this.mapRef, edges, leaves, hubs, s, boxW: Math.round(W * s), boxH: Math.round(H * s),
