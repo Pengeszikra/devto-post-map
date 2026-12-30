@@ -1,0 +1,145 @@
+{"a":"alien","b":"jsq","k":"e","reason":"Solitaire was the field test for the 65-line, JSDoc-typed React state module from the npm quest. The memoir says so directly."}
+{"a":"vov","b":"fg","k":"e","reason":"Same game. Voice of Void is the full hackathon write-up of Flogon Galaxy, from the same repo."}
+{"a":"vov","b":"jsdoc","k":"e","reason":"Names JSDoc Evangelism as the pillar of its no-compile, minimal-dependency build."}
+{"a":"vov","b":"stolen","k":"e","reason":"You linked “Stolen Content by AI” in the Voice of Void comments: “May I thief or not?”"}
+{"a":"vis","b":"vov","k":"e","reason":"The Flogon saga continues as an AI sci-fi movie. You announced the next step in the Voice of Void comments."}
+{"a":"snccg","b":"vov","k":"e","reason":"The CCG borrows the Flogon card system and its CSS-3D desk. You didn’t have time to finish the game back then."}
+{"a":"snccg","b":"sn1","k":"e","reason":"Every character and the whole backstory come from the Singularity News feed (SN::0001 → 0010)."}
+{"a":"snccg","b":"slop","k":"e","reason":"Built at speed with the slop-coding workflow, which you cite in “The Spirit of It”."}
+{"a":"snccg","b":"va","k":"e","reason":"You dug up code written almost two years earlier, and the post cites the Vibe Archeologist method by name."}
+{"a":"snccg","b":"pure","k":"e","reason":"“Pure HTML + No Build forever!!” Claude even based the build on an article from your Pure HTML series."}
+{"a":"slop","b":"va","k":"e","reason":"“Another excavation”: After Flash brings back your old Flash + Wacom workflow and cites the memoir."}
+{"a":"rust","b":"va","k":"e","reason":"The memoir opens with the GitHub Copilot CLI Challenge win, which Rustroke earned."}
+{"a":"hexaw","b":"va","k":"i","reason":"The memoir promised a language that looks like assembly but compiles to WASM. HEXAW appears to be that language."}
+{"a":"hexaw","b":"rust","k":"i","reason":"The same Rust/WASM line, going from a WASM drawing app to a WASM text format."}
+{"a":"slop","b":"rust","k":"i","reason":"Two minimal drawing tools built months apart: Rustroke (WASM) and After Flash (PWA)."}
+{"a":"rpg","b":"va","k":"e","reason":"The memoir describes LLM-as-Game-Master as the test you run periodically to measure how a model reasons."}
+{"a":"bell","b":"rpg","k":"i","reason":"Another LLM role-play session. The Game Master test becomes a story."}
+{"a":"mind","b":"rpg","k":"i","reason":"Both use a game to test how a mind, human or model, reasons."}
+{"a":"gaz","b":"cv","k":"i","reason":"The single-line motif: a noble intrigue told in one line, then a career told in one line."}
+{"a":"cv","b":"mdjs","k":"i","reason":"MorDorJS has one rule, a maximum line length of 1. It takes the single line to absurdity."}
+{"a":"mdjs","b":"mcm","k":"e","reason":"Same Mordor office: the coffee machine and the Nazgûl Manager both appear in the MorDorJS post."}
+{"a":"mdjs","b":"stolen","k":"i","reason":"“AI has a much harder time reading your code”: a satire of the worry in Stolen Content."}
+{"a":"oscar","b":"stolen","k":"i","reason":"Both ask who gets the credit when AI makes the work."}
+{"a":"pipe1","b":"pipe2","k":"e","reason":"The same TypeScript fork with a type-checked |> operator."}
+{"a":"pipe2","b":"jsdoc","k":"i","reason":"Both add types while keeping JS as JS: JSDoc in 2024, a TS fork in 2026."}
+{"a":"term","b":"rust","k":"i","reason":"Both put the CLI first: a Copilot CLI challenge win, then a terminal manifesto."}
+{"a":"sdd","b":"fg","k":"i","reason":"Story-driven development produced the Flogon world ten days later (series parts 9 → 10)."}
+{"a":"mmo","b":"vov","k":"i","reason":"Voice of Void planned a multiplayer Flogon. The MMORPG post works out that architecture."}
+{"a":"sn2","b":"sn1","k":"i","reason":"Launch announcement of the same channel."}
+{"a":"sn10","b":"sn1","k":"e","reason":"A numbered issue of the same feed. The CCG post lists them in order."}
+{"a":"alien","b":"pure","k":"e","reason":"Part 3 of the react-to-no-framework series."}
+{"a":"sdd","b":"pure","k":"e","reason":"Part 9 of the react-to-no-framework series."}
+{"a":"fg","b":"pure","k":"e","reason":"Part 10 of the react-to-no-framework series."}
+{"a":"vov","b":"pure","k":"e","reason":"Part 11 of the react-to-no-framework series. You switched away from frameworks after an 8 GB React build failed."}
+{"a":"va","b":"alien","k":"e","reason":"The memoir names Solitaire as your first DEV challenge (2024)."}
+{"a":"va","b":"fg","k":"e","reason":"The memoir says the 2025 hackathons produced a Markdown viewer and a minimal framework hidden inside Flogon Galaxy."}
+{"a":"mdjs","b":"va","k":"e","reason":"Signed “— Vibe Archaeologist”. It mixes Gemini CLI mass-coding with hand coding."}
+{"a":"eye","b":"mind","k":"i","reason":"AI-driven game design, continuing the “game for the mind” thread."}
+{"a":"term","b":"hexaw","k":"i","reason":"Both are entries in the same Hacktoberfest ’26 challenge run (#hf26challenge)."}
+{"a":"lib","b":"chuck","k":"e","reason":"Liberation retells the Chuck Norris TODO list: a deliberately “wrong” no-build app with one signal function, revived two years later."}
+{"a":"lib","b":"pipe2","k":"e","reason":"Links TS + |> as your favourite hobby horse, built in reasonable time thanks to AI."}
+{"a":"lib","b":"mdjs","k":"e","reason":"Says the hand-minified Chuck Norris code foreshadows the mordor project’s way of hiding information from AI."}
+{"a":"sn11","b":"sn1","k":"e","reason":"Issue 0011 of the same feed. The CCG post chains SN::0001 |> 0010 |> 0011."}
+{"a":"snccg","b":"sn11","k":"e","reason":"The CCG links SN::0011 as the latest issue its characters come from."}
+{"a":"eye","b":"sn11","k":"e","reason":"Ends with “another step toward… The Singularity!”, linking to SN::0011."}
+{"a":"eye","b":"pipe2","k":"e","reason":"The first prompt asked Copilot to use your TS + |> fork, and the game’s code ended up using the pipeline operator extensively."}
+{"a":"dnp","b":"sn11","k":"i","reason":"Both build on Harari’s Oxford lecture about bureaucracy being to AI what oxygen is to us, as essay and as news item."}
+{"a":"dnp","b":"stolen","k":"i","reason":"Both ask what we feed AI: your content in 2025, humanity’s collected takeover plans in 2026."}
+{"a":"truerpg","b":"rpg","k":"i","reason":"The 2023 ChatGPT + DALL-E RPG is the first LLM-as-Game-Master session; the 2026 RPG test repeats it as a benchmark."}
+{"a":"truerpg","b":"content","k":"i","reason":"Both use ChatGPT to build fantasy stories in 2023, the start of the LLM storytelling thread."}
+{"a":"tartalom","b":"content","k":"i","reason":"The Hungarian version of the same ChatGPT fantasy-story article, published a day later."}
+{"a":"pipeop","b":"pipe1","k":"i","reason":"The 2023 wish for |> in TypeScript becomes the 2026 type-checked fork."}
+{"a":"pipeop","b":"tsch","k":"i","reason":"Published two days apart, both TypeScript video posts."}
+{"a":"reduce","b":"pipeop","k":"i","reason":"The functional-composition habit (reduce, small functions) that |> is built for."}
+{"a":"nodisl","b":"jsdoc","k":"i","reason":"Catching JS mistakes without a compiler: ESLint no-undef in 2021, JSDoc types in 2024."}
+{"a":"rsf","b":"jsq","k":"i","reason":"react-state-factory (TS npm module, 2023) is redone as a JSDoc-typed npm module in the 2024 quest."}
+{"a":"rsf","b":"tsch","k":"i","reason":"Same month, same React + TypeScript toolbox."}
+{"a":"handmade","b":"nofw","k":"i","reason":"React without a bundler in 2020, then React → noFramework, noBuild in 2024."}
+{"a":"game2h","b":"alien","k":"i","reason":"Quick browser games: a React game in under 2 hours in 2020, then the Solitaire challenge entry in 2024."}
+{"a":"termold","b":"term","k":"i","reason":"Same title four years apart: the 2022 bash tips and the 2026 terminal manifesto."}
+{"a":"trap","b":"ruststart","k":"i","reason":"Your first Rust posts, a month apart in 2020."}
+{"a":"ruststart","b":"rust","k":"i","reason":"Rust from 2020 hot-reloading experiments to the 2026 Rustroke WASM win."}
+{"a":"spider","b":"pipeop","k":"e","reason":"Lists TS + |> among the new tools brought to the old ideas, linking “Pipeline Operator great again!”."}
+{"a":"spider","b":"hexaw","k":"e","reason":"HEXAW made the 3Draft engine’s kernel 13 times faster than the TypeScript version; the post links the HEXAW article."}
+{"a":"spider","b":"eye","k":"e","reason":"Links The Eye of Beholder while explaining 3Draft, the engine meant to give LLMs visual feedback."}
+{"a":"germo","b":"spider","k":"e","reason":"The same weekly “Retro ::” series: one week a 2015 Three.js repo, the next a 2008 Flash site."}
+{"a":"germo","b":"va","k":"e","reason":"Opens with “A Vibe Archeologist’s main job is to dig through the past”, the role the memoir defines."}
+{"a":"germo","b":"slop","k":"i","reason":"Both bring back your Flash years: After Flash rebuilds the drawing workflow, Germo restores the 2008 Flash CV site."}
+{"a":"germo","b":"cv","k":"i","reason":"Two CVs eighteen years apart: the one-line CV of 2026 and the 2008 Flash CV site, restored with Claude."}
+{"a":"map","b":"cv","k":"e","reason":"Opens with Single line CV: that is where the idea of mapping the connections between your articles first came up."}
+{"a":"map","b":"va","k":"e","reason":"Signed “— The Vibe Archeologist”: an old idea dug up and finished with AI."}
+{"a":"map","b":"lib","k":"i","reason":"Both are about AI speeding production past its human pace, published three days apart."}
+{"a":"fp30","b":"xh","k":"e","reason":"Links “100 x |> exhaused”: both show the same Devpost entry, one right after the 11-day sprint, one filmed at the deadline."}
+{"a":"fp30","b":"vibe1","k":"e","reason":"Links Part I of the explanation; both present the same Five Percent competition entry."}
+{"a":"fp30","b":"spider","k":"e","reason":"The second half of the demo is an AI model building a Lark 4C shuttle through MCP in Spider Paint, the tool revived in Retro :: Spider-Paint."}
+{"a":"vibe1","b":"spider","k":"e","reason":"Five Percent starts from Spider Paint, the 2015 scene builder revived two weeks earlier, and links its live demo."}
+{"a":"vibe1","b":"eye","k":"e","reason":"Links The Eye of Beholder (UMGD), the earlier 3D spaceship game prompted with AI."}
+{"a":"target","b":"vibe1","k":"e","reason":"Same 3Draft engine, same Five Percent universe: the Wyoming station is a scene from it."}
+{"a":"thorn","b":"fp30","k":"e","reason":"Thorns & Roots is the company name created for the registration of the same competition entry."}
+{"a":"vibe1","b":"hexaw","k":"i","reason":"The 3Draft engine’s kernel is the one rewritten in HEXAW, as Retro :: Spider-Paint tells it."}
+{"a":"target","b":"eye","k":"i","reason":"Both test AI building 3D space: UMGD prompted a spaceship game, the Wyoming station was assembled from parts through MCP."}
+{"a":"thorn","b":"va","k":"i","reason":"Both look back to the 8-bit years: the memoir starts with Z80 assembly, Thorns & Roots with a first BASIC loop typed at a trade fair."}
+{"a":"vr2t","b":"spider","k":"e","reason":"Lists Retro :: Spider-Paint first among the posts behind the MLH x DEV entry."}
+{"a":"vr2t","b":"vibe1","k":"e","reason":"Links Part I of the 3Draft explanation in its “What I Built” list."}
+{"a":"vr2t","b":"fp30","k":"e","reason":"Links the deadline demo: Spider Paint’s VR side, built in 11 days."}
+{"a":"vr2t","b":"target","k":"e","reason":"Links the targeting-system post from the same 3Draft run."}
+{"a":"vr2t","b":"quest","k":"e","reason":"Links the $1 Million VR Quest post in its “What I Built” list."}
+{"a":"vr2t","b":"home","k":"e","reason":"Links Home Office Nightmare, where the editor is embedded for the coffee-cup challenge."}
+{"a":"vr2t","b":"term3d","k":"e","reason":"Links the terminal editor: the “VR to terminal” half of the title."}
+{"a":"vr2t","b":"bhb","k":"e","reason":"Links Black Hole Benchmark: the “to rust” half of the title."}
+{"a":"vr2t","b":"indep","k":"e","reason":"Links Independet Programming, the design principle behind all these targets."}
+{"a":"vr2t","b":"hexaw","k":"e","reason":"Its Hackathon Experience section embeds the HEXAW post: the language inside Spider Paint, sent to Hacktoberfest."}
+{"a":"bhb","b":"term3d","k":"e","reason":"Links the terminal post: the Deno version is the baseline both Rust ports race against."}
+{"a":"indep","b":"bhb","k":"e","reason":"Its “Rust clone” section points to Black Hole Benchmark for the details."}
+{"a":"quest","b":"xh","k":"i","reason":"Both embed the same Fifth Percent Devpost card; the quest post adds the story behind it."}
+{"a":"quest","b":"target","k":"i","reason":"The Wyoming WU 3463 station is the opening scene of the quest story and the demo scene of the targeting post."}
+{"a":"home","b":"spider","k":"i","reason":"The coffee-cup challenge embeds the Spider Paint editor, Blender-like shortcuts included."}
+{"a":"indep","b":"home","k":"i","reason":"Both posted under The Third Cup with #mentalhealth, and both embed Spider Paint on dev.to."}
+{"a":"indep","b":"lib","k":"i","reason":"Breaking dependencies again: no framework, no build step, no login, as in Liberation from Tech Dep(b)to."}
+{"a":"term3d","b":"term","k":"i","reason":"The October terminal manifesto, now with a 3D editor running inside the terminal."}
+{"a":"bhb","b":"rust","k":"i","reason":"Back to Rust after Rustroke: this time a native terminal 3D editor, written by two AI models."}
+{"a":"cargo","b":"bhb","k":"e","reason":"The released spi3derr is built on the Opus 5.5 version that won the Black Hole Benchmark race."}
+{"a":"cargo","b":"vr2t","k":"i","reason":"The terminal half of “VR to terminal, hexaw to rust”, now one cargo install away."}
+{"a":"coffee","b":"cargo","k":"i","reason":"cargo install spi3desker: the desktop version that cargo install spi3derr announced as the next step."}
+{"a":"cv3","b":"coffee","k":"e","reason":"Links View from my coffee shop and reveals its puzzle: /area Manhattan 4km in spi3desker."}
+{"a":"cv3","b":"cv","k":"e","reason":"Links Single line CV: the one-line CV is now three words, cargo install spi3derr."}
+{"a":"cv3","b":"cargo","k":"e","reason":"Its three-word CV is the cargo install spi3derr line itself."}
+{"a":"cv3","b":"spider","k":"i","reason":"Spider Paint again, this time as an MCP tool inside ChatGPT, modelling the illusionist and his rabbit."}
+{"a":"mimic","b":"snccg","k":"e","reason":"The ElevenLabs voice finally gave Singularity News :: CCG its video, with an influencer-style commentary."}
+{"a":"mimic","b":"quest","k":"i","reason":"The same subscriptions finished the VR competition entry; the $6 voice replaced the flat Revoicer one."}
+{"a":"mimic","b":"stolen","k":"i","reason":"Who owns AI-made work, again: a voice that mimics an influencer, written by one model and spoken by another."}
+{"a":"cheat","b":"fears","k":"e","reason":"The same Spider-Diorama app: the cheat sheet of its keys, then the story behind it."}
+{"a":"cheat","b":"quest","k":"e","reason":"Links the Spider Paint project on Devpost, the competition entry behind Spider-Diorama."}
+{"a":"fears","b":"snccg","k":"e","reason":"Names Singularity News :: CCG among the Devpost entries that came after the first Reddit contest."}
+{"a":"fears","b":"quest","k":"e","reason":"Looks back on Fifth Percent: not won, and a well-crafted pitch is what mattered."}
+{"a":"fears","b":"flogon","k":"e","reason":"Starts with Flogon on the board, the CSS-3D Flogon card game sent to the first Reddit contest two years earlier."}
+{"a":"fears","b":"fp30","k":"i","reason":"Spider-Diorama is the same Spider Paint the deadline demo showed, now inside Reddit."}
+{"a":"splug","b":"cv3","k":"i","reason":"Spider Paint as an MCP tool again: the 3-word CV modelled in ChatGPT, now a listed Claude plugin."}
+{"a":"splug","b":"spider","k":"i","reason":"Announces the newest offspring of the 2012 Spider-Paint that the Retro post dug up."}
+{"a":"splug","b":"term3d","k":"i","reason":"Spider Paint in yet another place: after the terminal, inline in the AI chat."}
+{"a":"k110","b":"splug","k":"i","reason":"The milestone it shows is the Claude plugin announced three days earlier: Claude and you model in one workshop."}
+{"a":"k110","b":"vibe1","k":"i","reason":"The 3Draft idea explained: plain materials instead of textures, so models stay tens of kilobytes."}
+{"a":"rhelp","b":"fears","k":"i","reason":"The Reddit app behind the inner-fears post is built; now it needs people to try it."}
+{"a":"rhelp","b":"cheat","k":"i","reason":"The Spider-Diorama playtest it asks for help with is the app the cheat sheet documents."}
+{"a":"forged","b":"fears","k":"i","reason":"The second hackathon of the three: Spider-Diorama for Reddit, whose review is still pending."}
+{"a":"forged","b":"quest","k":"i","reason":"The first of the three hackathons: the VR competition that brought VR back after nine years."}
+{"a":"forged","b":"fp30","k":"i","reason":"Deadlines again: the Confluence entry went in 30 minutes early, the earlier one with 7 minutes to spare."}
+{"a":"forged","b":"rhelp","k":"i","reason":"Both note that real user feedback is still almost missing."}
+{"a":"forged","b":"k110","k":"i","reason":"Small models again: 20–200 kB files and instancing, one tree reused 35 times."}
+{"a":"logo","b":"forged","k":"i","reason":"The hand-sketched logo is the one drawn while the Confluence entry was being finished."}
+{"a":"logo","b":"germo","k":"i","reason":"The graphic designer from the Flash years at work again, this time on a tablet."}
+{"a":"film","b":"fresh","k":"e","reason":"The film is made with Bloo3D-Ray, the renderer that Fresh Blood introduces."}
+{"a":"zerog","b":"fresh","k":"e","reason":"Picks up “after successfully porting Spider-Paint on day one”, which is the Fresh Blood post."}
+{"a":"zerog","b":"quest","k":"e","reason":"Returns to the unfinished side project of the VR competition: the crews of the Wyoming station and the 7th Quadrant ship."}
+{"a":"zerog","b":"target","k":"i","reason":"The same Wyoming station and Seventh Quadrant ship, first shown as the 3Draft demo scene."}
+{"a":"zerog","b":"film","k":"i","reason":"Two days apart: first a film made with Blood, then a playable game."}
+{"a":"fresh","b":"spider","k":"e","reason":"Porting Spider Paint is “my usual test” for a new language."}
+{"a":"fresh","b":"bhb","k":"i","reason":"The same experiment a month later: two AI models port Spider Paint, to Rust then and to Blood now."}
+{"a":"film","b":"splug","k":"i","reason":"Again Claude works in the 3D scene through MCP, this time as a film director."}
+{"a":"trust","b":"forged","k":"e","reason":"Written the morning after: it looks back on the last hour before that hackathon deadline and the first reactions to the article."}
+{"a":"trust","b":"logo","k":"e","reason":"Returns to the reactions to the hand-drawn spider logo, and why it has six small eyes and two big ones."}
+{"a":"trust","b":"rhelp","k":"i","reason":"Still no visible users, but Spider-Diorama has just been accepted as an official Reddit app."}
+{"a":"trust","b":"stolen","k":"i","reason":"Two sides of working with AI: who owns the result, and how far you can trust it."}
+{"a":"cards","b":"snccg","k":"e","reason":"An explanation of the card game: why it is about the concept, not the game."}
+{"a":"cards","b":"cv3","k":"i","reason":"The magician and the rabbit out of the hat return from the three-word CV."}

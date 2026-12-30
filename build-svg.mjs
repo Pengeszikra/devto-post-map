@@ -1,14 +1,7 @@
-#!/usr/bin/env node
-// Regenerate mindmap.svg (the static GitHub version) from the data inside index.html.
-// Usage: node build-svg.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
-
-const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
-const tpl = JSON.parse(/<script type="__bundler\/template">([\s\S]*?)<\/script>/.exec(html)[1]);
-const dc = /<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/.exec(tpl)[1];
-// data + layout part only, with a narrower canvas (no code columns in the SVG)
-let data = dc.slice(dc.indexOf('const W ='), dc.indexOf('class Component'));
-data = data.replace(/const W = \d+, H = (\d+), CX = \d+,/, 'const W = 1900, H = $1, CX = 950,');
+// The static GitHub version of the map (mindmap.svg). Called by build.mjs with the injected src/app.js.
+export function svgMap(js) {
+// data + layout part only; build.mjs passes a narrower canvas (no outer columns in the SVG)
+const data = js.slice(0, js.indexOf('class Component'));
 const D = new Function(data + '; return { W, H, CX, CY, LW, LH, HUBS, POSTS, LINKS, POS, HPOS, TREE, GEOM, POST_BY, HUB_BY };')();
 const { W, H, CX, CY, LW, HUBS, POSTS, LINKS, POS, HPOS, TREE, GEOM, POST_BY, HUB_BY } = D;
 
@@ -57,5 +50,5 @@ POSTS.filter(p => p.id !== 'va').forEach(p => {
   out.push(`<a href="${postUrl(p)}" target="_blank"><title>${esc(p.title)}</title><rect class="c" x="${q.x}" y="${q.y}" width="${LW}" height="40" rx="6" fill="#1c1915" stroke="${c}" stroke-opacity="0.45"></rect><rect x="${sq}" y="${q.cy - 4}" width="8" height="8" rx="2" fill="${c}"></rect><text class="t" x="${tx}" y="${q.y + 18}" fill="${INK}" font-size="14" font-weight="500" text-anchor="${anchor}" font-family="${SANS}">${esc(p.label)}</text><text x="${tx}" y="${q.y + 32}" fill="${DIM}" font-size="10.5" text-anchor="${anchor}" font-family="${MONO}">${esc(meta)}</text></a>`);
 });
 out.push(`<text x="0" y="${H + 30}" fill="${DIM}" font-size="12" font-family="${MONO}">Click a post to open it on dev.to · hover a line to see why posts connect</text></svg>`);
-writeFileSync(new URL('./mindmap.svg', import.meta.url), out.join('\n'));
-console.log(`mindmap.svg: ${POSTS.length} posts, ${HUBS.length} threads, ${LINKS.length} links`);
+return out.join('\n');
+}

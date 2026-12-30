@@ -1,0 +1,296 @@
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:oklch(0.165 0.008 70);color:oklch(0.95 0.01 80)">
+  <div style="flex:999 1 560px;min-width:0;height:100vh;display:flex;flex-direction:column;position:relative">
+    <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:50%;bottom:76px;transform:translateX(-50%);z-index:5;max-width:80%;padding:8px 14px;border-radius:6px;background:oklch(0.27 0.014 70);border:1px solid oklch(0.4 0.015 75);font-family:'IBM Plex Mono',monospace;font-size:12px;color:oklch(0.93 0.02 80);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none">{{ toast }}</div>
+    </sc-if>
+    <sc-if value="{{ showHeader }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px 24px;border-bottom:1px solid oklch(0.29 0.012 70)">
+      <div style="margin-right:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:oklch(0.78 0.015 75)">{{ headLine }}</div>
+      <div style="display:flex;align-items:center;gap:4px;font-family:'IBM Plex Mono',monospace;font-size:11px">
+        <div style="display:flex;margin-right:12px;border:1px solid oklch(0.32 0.012 70);border-radius:6px;overflow:hidden">
+          <button sc-camel-on-click="{{ layerPosts }}" title="Layer 1: posts and code (V)" style="height:28px;padding:0 10px;border:0;background:{{ lpBg }};color:oklch(0.95 0.01 80);cursor:pointer">posts + code</button>
+          <button sc-camel-on-click="{{ layerVideos }}" title="Layer 2: videos (V)" style="height:28px;padding:0 10px;border:0;background:{{ lvBg }};color:oklch(0.95 0.01 80);cursor:pointer">{{ layerVideosLabel }}</button>
+        </div>
+        <button sc-camel-on-click="{{ zoomOut }}" style="width:30px;height:30px;border-radius:6px;border:1px solid oklch(0.32 0.012 70);background:oklch(0.21 0.01 70);color:oklch(0.95 0.01 80);cursor:pointer">−</button>
+        <button sc-camel-on-click="{{ zoomFit }}" style="min-width:56px;height:30px;padding:0 8px;border-radius:6px;border:1px solid oklch(0.32 0.012 70);background:oklch(0.21 0.01 70);color:oklch(0.85 0.012 80);cursor:pointer">{{ zoomLabel }}</button>
+        <button sc-camel-on-click="{{ zoomIn }}" style="width:30px;height:30px;border-radius:6px;border:1px solid oklch(0.32 0.012 70);background:oklch(0.21 0.01 70);color:oklch(0.95 0.01 80);cursor:pointer">+</button>
+      </div>
+    </div>
+    </sc-if>
+    <div ref="{{ mapRef }}" sc-camel-on-click="{{ clearSel }}" style="flex:1;min-height:0;overflow:auto;display:flex;padding:24px">
+      <div style="margin:auto;flex:none;position:relative;width:{{ boxW }}px;height:{{ boxH }}px">
+        <div style="position:absolute;left:0;top:0;width:{{ mapW }}px;height:{{ mapH }}px;transform:scale({{ s }});transform-origin:0 0">
+          {{ edges }}
+          <div sc-camel-on-click="{{ selRoot }}" style="position:absolute;left:{{ rootX }}px;top:{{ rootY }}px;width:260px;height:120px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;background:oklch(0.25 0.014 70);border:1px solid {{ rootBorder }};border-radius:10px;cursor:pointer;opacity:{{ rootOpacity }};box-shadow:{{ rootShadow }};transition:opacity .2s, box-shadow .2s">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.72 0.015 75)">root · Mar 2026 · manifesto</div>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <div style="font-size:24px;font-weight:600;letter-spacing:-0.01em;line-height:1">Vibe Archeologist</div>
+              <div style="font-size:12.5px;color:oklch(0.8 0.012 78);line-height:1.2">From Z80 Assembly to an 1859 Mudbrick House and Beyond</div>
+            </div>
+          </div>
+          <sc-for list="{{ hubs }}" as="h" hint-placeholder-count="8">
+            <div sc-camel-on-click="{{ h.onClick }}" style="position:absolute;left:{{ h.x }}px;top:{{ h.y }}px;width:180px;height:50px;padding:0 14px;display:flex;flex-direction:column;justify-content:center;gap:2px;background:oklch(0.2 0.01 70);border:1.5px solid {{ h.color }};border-radius:25px;cursor:pointer;opacity:{{ h.opacity }};box-shadow:{{ h.shadow }};text-align:center;transition:opacity .2s, box-shadow .2s">
+              <div style="font-size:14px;font-weight:600;color:{{ h.color }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.name }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:oklch(0.7 0.015 75)">{{ h.count }}</div>
+            </div>
+          </sc-for>
+          <sc-for list="{{ leaves }}" as="p" hint-placeholder-count="34">
+            <div sc-camel-on-click="{{ p.onClick }}" style="position:absolute;left:{{ p.x }}px;top:{{ p.y }}px;width:300px;height:40px;padding:0 12px;display:flex;flex-direction:{{ p.dir }};align-items:center;gap:10px;background:{{ p.bg }};border:1px solid {{ p.border }};border-radius:6px;cursor:pointer;opacity:{{ p.opacity }};box-shadow:{{ p.shadow }};transition:opacity .2s, box-shadow .2s">
+              <span style="width:8px;height:8px;border-radius:2px;flex:none;background:{{ p.color }}"></span>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;align-items:{{ p.align }}">
+                <span style="max-width:100%;font-size:13.5px;font-weight:500;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.label }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:oklch(0.68 0.015 75);white-space:nowrap">{{ p.meta }}</span>
+              </div>
+              <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;color:{{ p.color }}">{{ p.linkLabel }}</span>
+            </div>
+          </sc-for>
+          <sc-for list="{{ codeHeads }}" as="ch" hint-placeholder-count="4">
+            <div style="position:absolute;left:{{ ch.x }}px;top:{{ ch.y }}px;width:210px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.1em;color:oklch(0.62 0.015 75)">{{ ch.label }}</div>
+          </sc-for>
+          <sc-for list="{{ codes }}" as="k" hint-placeholder-count="21">
+            <div sc-camel-on-click="{{ k.onClick }}" title="{{ k.tip }}" style="position:absolute;left:{{ k.x }}px;top:{{ k.y }}px;width:210px;height:36px;padding:0 10px;display:flex;flex-direction:{{ k.dir }};align-items:center;gap:8px;background:{{ k.bg }};border:1px solid {{ k.border }};border-radius:6px;cursor:pointer;opacity:{{ k.opacity }};box-shadow:{{ k.shadow }};transition:opacity .2s, box-shadow .2s">
+              <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:500;letter-spacing:0.04em;padding:2px 5px;border-radius:3px;background:{{ k.pill }};color:oklch(0.98 0.005 80)">{{ k.kindLabel }}</span>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;align-items:{{ k.align }}">
+                <span style="max-width:100%;font-size:13px;font-weight:500;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ k.name }}</span>
+                <span style="max-width:100%;font-family:'IBM Plex Mono',monospace;font-size:10px;color:oklch(0.68 0.015 75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ k.meta }}</span>
+              </div>
+            </div>
+          </sc-for>
+          <sc-for list="{{ videoHeads }}" as="ch" hint-placeholder-count="2">
+            <div style="position:absolute;left:{{ ch.x }}px;top:{{ ch.y }}px;width:170px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.1em;color:oklch(0.62 0.015 75)">{{ ch.label }}</div>
+          </sc-for>
+          <sc-for list="{{ videos }}" as="v" hint-placeholder-count="0">
+            <div sc-camel-on-click="{{ v.onClick }}" title="{{ v.tip }}" style="position:absolute;left:{{ v.x }}px;top:{{ v.y }}px;width:170px;height:128px;overflow:hidden;background:oklch(0.215 0.01 70);border:1px solid {{ v.border }};border-radius:6px;cursor:pointer;opacity:{{ v.opacity }};box-shadow:{{ v.shadow }};transition:opacity .2s, box-shadow .2s">
+              <div style="position:relative;height:94px;display:flex;align-items:center;justify-content:center;background-color:oklch(0.12 0.005 70);background-image:{{ v.bg }};background-size:cover;background-position:center">
+                <button sc-camel-on-click="{{ v.onPlay }}" aria-label="Play" style="width:36px;height:36px;border-radius:50%;border:0;padding:0;background:oklch(0.2 0.01 70 / 0.82);color:oklch(0.98 0.005 80);font-size:15px;line-height:1;cursor:pointer">▶</button>
+                <span style="position:absolute;right:5px;bottom:5px;padding:1px 4px;border-radius:3px;background:oklch(0.12 0.005 70 / 0.85);font-family:'IBM Plex Mono',monospace;font-size:10px">{{ v.dur }}</span>
+              </div>
+              <div style="padding:8px 9px;font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.title }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <sc-if value="{{ isPlaying }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;right:20px;bottom:74px;z-index:6;width:{{ plW }}px;max-width:calc(100% - 40px);overflow:hidden;background:oklch(0.2 0.01 70);border:1px solid oklch(0.4 0.015 75);border-radius:10px;box-shadow:0 12px 40px oklch(0.08 0 0 / 0.6)">
+      {{ plFrame }}
+      <div style="display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px">
+        <div sc-camel-on-click="{{ plSelect }}" title="Show on the map" style="flex:1;min-width:0;cursor:pointer">
+          <div style="font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ plTitle }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:{{ plColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ plMeta }}</div>
+        </div>
+        <button sc-camel-on-click="{{ plPrev }}" aria-label="Previous video" title="Previous in thread" style="flex:none;width:30px;height:30px;border-radius:6px;border:1px solid oklch(0.32 0.012 70);background:transparent;color:inherit;cursor:pointer">‹</button>
+        <button sc-camel-on-click="{{ plNext }}" aria-label="Next video" title="Next in thread" style="flex:none;width:30px;height:30px;border-radius:6px;border:1px solid oklch(0.32 0.012 70);background:transparent;color:inherit;cursor:pointer">›</button>
+        <button sc-camel-on-click="{{ plClose }}" aria-label="Close player" title="Close" style="flex:none;width:30px;height:30px;border-radius:6px;border:1px solid oklch(0.32 0.012 70);background:transparent;color:inherit;cursor:pointer">×</button>
+      </div>
+    </div>
+    </sc-if>
+    <div style="flex:none;height:58px;padding:0 32px;border-top:1px solid oklch(0.26 0.01 70)">
+      <div style="position:relative;height:100%">
+        <div style="position:absolute;left:0;right:0;top:32px;height:1px;background:oklch(0.34 0.012 70)"></div>
+        <sc-for list="{{ tlYears }}" as="y" hint-placeholder-count="6">
+          <div style="position:absolute;left:{{ y.left }}%;top:28px;width:1px;height:9px;background:oklch(0.42 0.012 70)"></div>
+          <div style="position:absolute;left:{{ y.left }}%;top:41px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:10px;color:oklch(0.6 0.015 75)">{{ y.label }}</div>
+        </sc-for>
+        <div style="position:absolute;left:{{ tlBandL }}%;width:{{ tlBandW }}%;top:25px;height:15px;border-radius:3px;background:{{ tlBandBg }};border:1px solid {{ tlColor }};opacity:{{ tlBandOp }};transition:left .5s cubic-bezier(.3,.7,.2,1), width .5s cubic-bezier(.3,.7,.2,1), opacity .3s, border-color .3s"></div>
+        <sc-for list="{{ tlTicks }}" as="t" hint-placeholder-count="20">
+          <div sc-camel-on-click="{{ t.onClick }}" title="{{ t.title }}" style="position:absolute;left:{{ t.left }}%;top:24px;width:7px;height:17px;margin-left:-3px;display:flex;justify-content:center;cursor:pointer">
+            <div style="width:1.5px;height:100%;background:{{ t.color }};opacity:{{ t.op }};transition:opacity .3s"></div>
+          </div>
+        </sc-for>
+        <div style="position:absolute;left:{{ tlMarkL }}%;top:20px;width:2px;height:25px;margin-left:-1px;background:{{ tlColor }};opacity:{{ tlMarkOp }};box-shadow:0 0 0 3px oklch(0.165 0.008 70);transition:left .5s cubic-bezier(.3,.7,.2,1), opacity .3s, background .3s;pointer-events:none"></div>
+        <div style="position:absolute;left:{{ tlLabelL }}%;top:4px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:11px;color:{{ tlColor }};white-space:nowrap;opacity:{{ tlLabelOp }};transition:left .5s cubic-bezier(.3,.7,.2,1), opacity .3s;pointer-events:none">{{ tlLabel }}</div>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
+  <aside style="flex:1 1 340px;min-width:0;max-height:100vh;overflow:auto;background:oklch(0.19 0.009 70);border-left:1px solid oklch(0.29 0.012 70);padding:26px 24px 40px;display:flex;flex-direction:column;gap:20px">
+    <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.7 0.015 75)">Overview</div>
+        <div style="font-size:26px;font-weight:600;line-height:1.1;text-wrap:pretty">{{ overviewTitle }}</div>
+        <div style="font-size:14.5px;line-height:1.5;color:oklch(0.82 0.012 78);text-wrap:pretty">{{ overviewLine }} Click any post or thread to light up its connections and read the reason for each.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ hubList }}" as="h" hint-placeholder-count="8">
+          <div sc-camel-on-click="{{ h.onClick }}" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid oklch(0.29 0.012 70);border-radius:8px;cursor:pointer;background:oklch(0.21 0.01 70)" style-hover="background:oklch(0.24 0.012 70)">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:8px;height:8px;border-radius:2px;background:{{ h.color }}"></span>
+              <span style="font-size:15px;font-weight:600;color:{{ h.color }}">{{ h.name }}</span>
+              <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:oklch(0.7 0.015 75)">{{ h.count }}</span>
+            </div>
+            <div style="font-size:13px;line-height:1.45;color:oklch(0.78 0.012 78);text-wrap:pretty">{{ h.blurb }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isPost }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div sc-camel-on-click="{{ pHubClick }}" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:{{ pHubColor }}">
+          <span style="width:8px;height:8px;border-radius:2px;background:{{ pHubColor }}"></span>{{ pHubName }}
+        </div>
+        <div style="font-size:25px;font-weight:600;line-height:1.12;letter-spacing:-0.01em;text-wrap:pretty">{{ pTitle }}</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.6;color:oklch(0.74 0.015 75)">{{ pMeta }}<br>{{ pTags }}</div>
+        <sc-if value="{{ hasPart }}" hint-placeholder-val="{{ false }}">
+          <div style="align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:4px 8px;border-radius:4px;border:1px solid oklch(0.78 0.12 115 / 0.5);color:oklch(0.78 0.12 115)">{{ pPart }}</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:oklch(0.215 0.01 70);border:1px solid oklch(0.29 0.012 70);border-radius:8px">
+          <sc-if value="{{ hasIllu }}" hint-placeholder-val="{{ false }}">
+            <div style="width:100%;aspect-ratio:5/2;margin-bottom:6px;background-image:{{ pIlluBg }};background-position:center;background-size:contain;background-repeat:no-repeat"></div>
+          </sc-if>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.68 0.015 75)">{{ pSumNote }}</div>
+          <div style="font-size:14.5px;line-height:1.5;color:oklch(0.9 0.012 80);text-wrap:pretty">{{ pSummary }}</div>
+        </div>
+        <a href="{{ pUrl }}" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:12px">Read on dev.to ↗</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid oklch(0.29 0.012 70)">
+          <span style="font-size:16px;font-weight:600">Connections</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:oklch(0.7 0.015 75)">{{ connCount }}</span>
+        </div>
+        <sc-for list="{{ conns }}" as="c" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid oklch(0.26 0.01 70)">
+            <span style="width:22px;height:22px;border-radius:11px;border:1.5px solid {{ c.color }};display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px">{{ c.n }}</span>
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px">
+                <span sc-camel-on-click="{{ c.onClick }}" style="font-size:14.5px;font-weight:600;color:{{ c.color }};cursor:pointer" style-hover="text-decoration:underline">{{ c.label }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.66 0.015 75)">{{ c.kind }}</span>
+              </div>
+              <div style="font-size:13.5px;line-height:1.45;color:oklch(0.84 0.012 78);text-wrap:pretty">{{ c.reason }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasPCode }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid oklch(0.29 0.012 70)">
+          <span style="font-size:16px;font-weight:600">Code</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:oklch(0.7 0.015 75)">{{ pCodeCount }}</span>
+        </div>
+        <sc-for list="{{ pCode }}" as="k" hint-placeholder-count="2">
+          <div style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid oklch(0.26 0.01 70)">
+            <span style="justify-self:start;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:500;letter-spacing:0.04em;padding:2px 5px;border-radius:3px;background:{{ k.pill }};color:oklch(0.98 0.005 80)">{{ k.kindLabel }}</span>
+            <div sc-camel-on-click="{{ k.onClick }}" style="display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer" style-hover="text-decoration:underline">
+              <span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ k.name }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:oklch(0.68 0.015 75)">{{ k.meta }}</span>
+            </div>
+            <a href="{{ k.url }}" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:11px">open ↗</a>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{ isHub }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.7 0.015 75)">Thread · {{ hCount }}</div>
+        <div style="font-size:26px;font-weight:600;line-height:1.1;color:{{ hColor }}">{{ hName }}</div>
+        <div style="font-size:14.5px;line-height:1.5;color:oklch(0.84 0.012 78);text-wrap:pretty">{{ hBlurb }}</div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ hPosts }}" as="q" hint-placeholder-count="5">
+          <div sc-camel-on-click="{{ q.onClick }}" style="display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid oklch(0.26 0.01 70);cursor:pointer" style-hover="background:oklch(0.22 0.01 70)">
+            <span style="flex:none;width:64px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:oklch(0.68 0.015 75)">{{ q.date }}</span>
+            <span style="flex:1;min-width:0;font-size:14px;line-height:1.3">{{ q.title }}</span>
+            <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:{{ q.color }}">{{ q.links }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isCode }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:{{ cColor }}">
+          <span style="font-size:9px;font-weight:500;letter-spacing:0.04em;padding:2px 5px;border-radius:3px;background:{{ cPill }};color:oklch(0.98 0.005 80)">{{ cKindLabel }}</span>{{ cKind }}
+        </div>
+        <div style="font-size:25px;font-weight:600;line-height:1.12;letter-spacing:-0.01em;overflow-wrap:anywhere">{{ cName }}</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.6;color:oklch(0.74 0.015 75)">{{ cMeta }}</div>
+        <sc-if value="{{ hasCDesc }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:12px 14px;background:oklch(0.215 0.01 70);border:1px solid oklch(0.29 0.012 70);border-radius:8px;font-size:14.5px;line-height:1.5;color:oklch(0.9 0.012 80);text-wrap:pretty">{{ cDesc }}</div>
+        </sc-if>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+          <a href="{{ cUrl }}" target="_blank">{{ cOpen }}</a>
+          <sc-if value="{{ hasCLive }}" hint-placeholder-val="{{ false }}"><a href="{{ cLive }}" target="_blank">Live demo ↗</a></sc-if>
+          <sc-if value="{{ hasCRepo }}" hint-placeholder-val="{{ false }}"><a href="{{ cRepo }}" target="_blank">Source on GitHub ↗</a></sc-if>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid oklch(0.29 0.012 70)">
+          <span style="font-size:16px;font-weight:600">Posts that point here</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:oklch(0.7 0.015 75)">{{ cPostCount }}</span>
+        </div>
+        <sc-for list="{{ cPosts }}" as="q" hint-placeholder-count="2">
+          <div sc-camel-on-click="{{ q.onClick }}" style="display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid oklch(0.26 0.01 70);cursor:pointer" style-hover="background:oklch(0.22 0.01 70)">
+            <span style="flex:none;width:64px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:oklch(0.68 0.015 75)">{{ q.date }}</span>
+            <span style="flex:1;min-width:0;font-size:14px;line-height:1.3;color:{{ q.color }}">{{ q.title }}</span>
+            <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;color:oklch(0.66 0.015 75)">{{ q.how }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasCRel }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="padding-bottom:8px;border-bottom:1px solid oklch(0.29 0.012 70);font-size:16px;font-weight:600">{{ cRelTitle }}</div>
+        <sc-for list="{{ cRel }}" as="k" hint-placeholder-count="1">
+          <div style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid oklch(0.26 0.01 70)">
+            <span style="justify-self:start;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:500;letter-spacing:0.04em;padding:2px 5px;border-radius:3px;background:{{ k.pill }};color:oklch(0.98 0.005 80)">{{ k.kindLabel }}</span>
+            <div sc-camel-on-click="{{ k.onClick }}" style="display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer" style-hover="text-decoration:underline">
+              <span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ k.name }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:oklch(0.68 0.015 75)">{{ k.meta }}</span>
+            </div>
+            <a href="{{ k.url }}" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:11px">open ↗</a>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{ hasPVideo }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid oklch(0.29 0.012 70)">
+          <span style="font-size:16px;font-weight:600">Videos</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:oklch(0.7 0.015 75)">{{ pVideoCount }}</span>
+        </div>
+        <sc-for list="{{ pVideo }}" as="v" hint-placeholder-count="1">
+          <div style="display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid oklch(0.26 0.01 70)">
+            <div style="height:54px;display:flex;align-items:center;justify-content:center;border-radius:4px;background-color:oklch(0.12 0.005 70);background-image:{{ v.bg }};background-size:cover;background-position:center">
+              <button sc-camel-on-click="{{ v.onPlay }}" aria-label="Play" style="width:28px;height:28px;border-radius:50%;border:0;padding:0;background:oklch(0.2 0.01 70 / 0.82);color:oklch(0.98 0.005 80);font-size:12px;line-height:1;cursor:pointer">▶</button>
+            </div>
+            <div sc-camel-on-click="{{ v.onClick }}" style="display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer" style-hover="text-decoration:underline">
+              <span style="font-size:14px;font-weight:600;line-height:1.25">{{ v.title }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:oklch(0.68 0.015 75)">{{ v.meta }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div sc-camel-on-click="{{ vHubClick }}" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:{{ vHubColor }}">
+          <span style="width:8px;height:8px;border-radius:2px;background:{{ vHubColor }}"></span>{{ vHubName }}
+        </div>
+        <div style="font-size:25px;font-weight:600;line-height:1.12;letter-spacing:-0.01em;overflow-wrap:anywhere">{{ vTitle }}</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:oklch(0.74 0.015 75)">{{ vMeta }}</div>
+        <div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-radius:8px;background-color:oklch(0.12 0.005 70);background-image:{{ vBg }};background-size:cover;background-position:center">
+          <button sc-camel-on-click="{{ vPlay }}" aria-label="Play" style="width:64px;height:64px;border-radius:50%;border:0;padding:0;background:oklch(0.2 0.01 70 / 0.82);color:oklch(0.98 0.005 80);font-size:27px;line-height:1;cursor:pointer">▶</button>
+        </div>
+        <sc-if value="{{ hasVNote }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:12px 14px;background:oklch(0.215 0.01 70);border:1px solid oklch(0.29 0.012 70);border-radius:8px;font-size:14.5px;line-height:1.5;color:oklch(0.9 0.012 80);text-wrap:pretty">{{ vNote }}</div>
+        </sc-if>
+        <a href="{{ vUrl }}" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:12px">Watch on YouTube ↗</a>
+      </div>
+      <sc-if value="{{ hasVPosts }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column">
+        <div style="padding-bottom:8px;border-bottom:1px solid oklch(0.29 0.012 70);font-size:16px;font-weight:600">Posts it belongs to</div>
+        <sc-for list="{{ vPosts }}" as="q" hint-placeholder-count="1">
+          <div sc-camel-on-click="{{ q.onClick }}" style="display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid oklch(0.26 0.01 70);cursor:pointer" style-hover="background:oklch(0.22 0.01 70)">
+            <span style="flex:none;width:76px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:oklch(0.68 0.015 75)">{{ q.date }}</span>
+            <span style="flex:1;min-width:0;font-size:14px;line-height:1.3;color:{{ q.color }}">{{ q.title }}</span>
+            <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;color:oklch(0.66 0.015 75)">{{ q.how }}</span>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+    </sc-if>
+    <div sc-camel-on-click="{{ clearSel }}" style="margin-top:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:oklch(0.62 0.015 75);cursor:pointer">← ↑ → ↓ move · V videos · P play · Enter open · C copy link · − + F zoom · D panel · Z zen · Esc overview</div>
+  </aside>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;showCode&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;showInferred&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;showBranches&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;idleLinks&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Links&quot;}}">
